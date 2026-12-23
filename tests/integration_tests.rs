@@ -1286,6 +1286,18 @@ fn squeeze_limit() {
 }
 
 #[test]
+fn squeeze_limit_ignores_out_of_range_lines() {
+    bat()
+        .arg("empty_lines.txt")
+        .arg("--line-range=10:20")
+        .arg("--squeeze-blank")
+        .arg("--squeeze-limit=1")
+        .assert()
+        .success()
+        .stdout("\nline 20\n");
+}
+
+#[test]
 fn squeeze_limit_line_numbers() {
     bat()
         .arg("empty_lines.txt")
